@@ -4,42 +4,59 @@ on:
   push:
     branches: [ master ]
   pull_request:
-    branches: [ master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  macos-build-release:
-    runs-on: macOS-latest
+  macos:
+    name: Xcode ${{ matrix.xcode }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
-        xcode: ["14.2", "13.4.1"]
+        include:
+          # The Xcode that built the committed bin/SimctlCLI.
+          - runner: macos-26
+            xcode: "26.0.1"
+          - runner: xcode-27
+            xcode: "27.0"
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
     steps:
       - name: Checkout
-        uses: actions/checkout@master
-      
-      - name: Select Xcode ${{ matrix.xcode }}
-        run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode }}.app
-      
-      - name: Build Release
-        run: make buildRelease
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Build SimctlCLI Release
+      - name: Build package
+        run: make buildRelease
+
+      - name: Build SimctlCLI
         run: make buildSimctlCLI
-        env:
-          DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+
+      - name: Test package
+        run: swift test
+
+      - name: Test Xcode project
+        run: xcodebuild test -project Sources/Simctl.xcodeproj -scheme SimctlTests -destination 'platform=macOS'
+
+      - name: Build CLI scheme
+        run: xcodebuild build -project Sources/Simctl.xcodeproj -scheme CLI -destination 'platform=macOS'
 
       - name: Upload build artifacts on failure
         if: failure()
-        uses: actions/upload-artifact@v3.1.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: build-artifacts-${{ matrix.xcode }}-${{ github.run_id }}
+          name: build-artifacts-${{ matrix.xcode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
           path: |
             *.lcov
             .build/*.yaml
             .build/**/*.a
             .build/**/*.so
             .build/**/*.dylib
-            .build/**/*.dSYM 
+            .build/**/*.dSYM
             .build/**/*.json
