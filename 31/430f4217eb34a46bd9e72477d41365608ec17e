@@ -1,0 +1,19 @@
+Sources/SimctlCLI/Commands.swift
+  s_d2e1601f3f2ce8::t_c730ed60d5e8e5 13-17,19-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "31430f4217eb34a46bd9e72477d41365608ec17e",
+  "prompts": {},
+  "sessions": {
+    "s_d2e1601f3f2ce8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "685c3e57-1fd8-49a5-b8d6-c5923e5b0f73",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Ivan Smirnov <ivan.smirnov@deliveryhero.com>"
+    }
+  }
+}
