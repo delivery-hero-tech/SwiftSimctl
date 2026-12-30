@@ -5,7 +5,6 @@
 //  Created by Christian Treffs on 18.03.20.
 //
 import Foundation
-import ShellOut
 import SimctlShared
 import Swifter
 
@@ -13,28 +12,42 @@ import Swifter
 /// translate them into commands on the local machine.
 internal final class SimctlServer {
   let server: HttpServer
-  
+  private let ipv6Server: ForwardingServer
+
   init() {
+    // Loopback only: the server runs commands on this machine for any caller, without authentication.
+    // Swifter listens on all interfaces when an address is missing or cannot be parsed.
     server = HttpServer()
+    server.listenAddressIPv4 = "127.0.0.1"
+    ipv6Server = ForwardingServer(to: server)
+    ipv6Server.listenAddressIPv6 = "::1"
   }
-  
+
+  /// Listen on both loopback addresses: clients connect to `localhost`, which can resolve to either.
+  /// - Parameter port: the port on which to listen.
+  func listen(on port: SimctlShared.Port) throws {
+    try server.start(port, forceIPv4: true)
+    try ipv6Server.start(port, forceIPv4: false)
+  }
+
   /// Start a server that listens to library requests from your app and executes simctl commands on your machine.
   /// - Parameter port: the port on which to listen.
   func startServer(on port: SimctlShared.Port) {
     do {
-      try server.start(port)
-      print("Server listening on port \(port)...")
+      try listen(on: port)
+      print("Server listening on localhost port \(port)...")
       RunLoop.main.run()
     } catch {
-      fatalError("Unable to start server on port \(port)")
+      fatalError("Unable to start server on port \(port): \(error)")
     }
   }
-  
+
   /// Stop the server.
   func stop() {
     server.stop()
+    ipv6Server.stop()
   }
-  
+
   /// Callback to be executed on push notifcation send request.
   /// - Parameter closure: The closure to be executed.
   func onPushNotification(_ closure: @escaping (UUID, String?, PushNotificationContent) -> Result<String, Swift.Error>) {
@@ -329,5 +342,19 @@ internal final class SimctlServer {
         return .badRequest(.text(error.localizedDescription))
       }
     }
+  }
+}
+
+/// Serves the routes of another server on a second socket.
+private final class ForwardingServer: HttpServer {
+  private let target: HttpServer
+
+  init(to target: HttpServer) {
+    self.target = target
+    super.init()
+  }
+
+  override func dispatch(_ request: HttpRequest) -> ([String: String], (HttpRequest) -> HttpResponse) {
+    target.dispatch(request)
   }
 }
