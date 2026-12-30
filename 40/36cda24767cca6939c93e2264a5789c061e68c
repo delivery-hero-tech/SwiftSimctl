@@ -1,0 +1,21 @@
+.github/workflows/ci-macos.yml
+  s_224c38b346158f::t_3c46e70f7de57b 9-11,13-16,18,20-27,30-34,37,39-47,51,53-54,61
+Sources/Simctl.xcodeproj/project.pbxproj
+  s_224c38b346158f::t_3c46e70f7de57b 741,753,767,784
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4036cda24767cca6939c93e2264a5789c061e68c",
+  "prompts": {},
+  "sessions": {
+    "s_224c38b346158f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6d946385-7880-4cf1-a809-aab022606890",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Ivan Smirnov <ivan.smirnov@deliveryhero.com>"
+    }
+  }
+}
