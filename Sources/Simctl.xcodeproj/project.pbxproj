@@ -11,7 +11,6 @@
 		21479E9B2C5D2AE000A316A0 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E962C5D2AE000A316A0 /* main.swift */; };
 		21479E9C2C5D2AE000A316A0 /* StartServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E982C5D2AE000A316A0 /* StartServer.swift */; };
 		21479E9D2C5D2AE000A316A0 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E942C5D2AE000A316A0 /* Commands.swift */; };
-		21479E9E2C5D2AE000A316A0 /* ListDevices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E952C5D2AE000A316A0 /* ListDevices.swift */; };
 		21479E9F2C5D2AE000A316A0 /* SimctlServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E972C5D2AE000A316A0 /* SimctlServer.swift */; };
 		21479EA02C5D2AE000A316A0 /* Swifter+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21479E992C5D2AE000A316A0 /* Swifter+Extensions.swift */; };
 		21479EA32C5D2B3C00A316A0 /* ShellOut in Frameworks */ = {isa = PBXBuildFile; productRef = 21479EA22C5D2B3C00A316A0 /* ShellOut */; };
@@ -120,7 +119,6 @@
 		213EF6A82C5284F70061475A /* Simctl.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Simctl.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		21479E632C5D280D00A316A0 /* CLI */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = CLI; sourceTree = BUILT_PRODUCTS_DIR; };
 		21479E942C5D2AE000A316A0 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
-		21479E952C5D2AE000A316A0 /* ListDevices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListDevices.swift; sourceTree = "<group>"; };
 		21479E962C5D2AE000A316A0 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		21479E972C5D2AE000A316A0 /* SimctlServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimctlServer.swift; sourceTree = "<group>"; };
 		21479E982C5D2AE000A316A0 /* StartServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartServer.swift; sourceTree = "<group>"; };
@@ -226,7 +224,6 @@
 			isa = PBXGroup;
 			children = (
 				21479E942C5D2AE000A316A0 /* Commands.swift */,
-				21479E952C5D2AE000A316A0 /* ListDevices.swift */,
 				21479E962C5D2AE000A316A0 /* main.swift */,
 				21479E972C5D2AE000A316A0 /* SimctlServer.swift */,
 				21479E982C5D2AE000A316A0 /* StartServer.swift */,
@@ -478,7 +475,6 @@
 				21479E9B2C5D2AE000A316A0 /* main.swift in Sources */,
 				21479E9C2C5D2AE000A316A0 /* StartServer.swift in Sources */,
 				21479E9D2C5D2AE000A316A0 /* Commands.swift in Sources */,
-				21479E9E2C5D2AE000A316A0 /* ListDevices.swift in Sources */,
 				21479E9F2C5D2AE000A316A0 /* SimctlServer.swift in Sources */,
 				21479EA02C5D2AE000A316A0 /* Swifter+Extensions.swift in Sources */,
 			);

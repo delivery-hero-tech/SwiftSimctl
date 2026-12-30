@@ -10,18 +10,16 @@ import ShellOut
 import SimctlShared
 
 extension ShellOutCommand {
+  /// Clones made by parallel testing live in their own device set, one folder per UDID.
+  ///
+  /// The folder is checked instead of `simctl list`: a listing can fail while simulators are being
+  /// cloned or shut down, and one failed lookup must never stop the server for the tests that follow.
+  /// An unknown UDID is passed to `simctl`, which reports it as an error for that request only.
   private static func simctlCommand(for deviceId: String) -> (String) -> String {
-    let clonedDevicesList = listClonedDevices()
-    if clonedDevicesList.map({ $0.deviceId }).contains(deviceId) {
-      return simctlForClones(_:)
-    }
-    
-    let regularDevicesList = listRegularDevices()
-    if regularDevicesList.map({ $0.deviceId }).contains(deviceId) {
-      return simctlForRegular(_:)
-    }
-    
-    fatalError("Unexpected device ID: \(deviceId)!")
+    let clone = FileManager.default.homeDirectoryForCurrentUser
+      .appendingPathComponent("Library/Developer/XCTestDevices")
+      .appendingPathComponent(deviceId)
+    return FileManager.default.fileExists(atPath: clone.path) ? simctlForClones(_:) : simctlForRegular(_:)
   }
   
   static func openSimulator() -> ShellOutCommand {
