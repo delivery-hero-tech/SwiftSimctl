@@ -7,7 +7,6 @@
 
 import ArgumentParser
 import Foundation
-import ShellOut
 import SimctlShared
 import Swifter
 
@@ -72,12 +71,12 @@ struct StartServer: ParsableCommand {
   }
 }
 
-private func runCommand(_ cmd: ShellOutCommand, verbose: Bool = false) -> Result<String, Swift.Error> {
+private func runCommand(_ cmd: SimctlCommand, verbose: Bool = false) -> Result<String, Swift.Error> {
   if verbose {
-    print("Command: \(cmd.string)")
+    print("Command: \(cmd.arguments)")
   }
   do {
-    let output: String = try shellOut(to: cmd)
+    let output = try cmd.run()
     if verbose {
       print("Success: \(output)")
     }
